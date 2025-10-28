@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderEnriched",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "order.schema.json"
+    }
+  ],
+  "properties": {
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "review",
+        "reject"
+      ]
+    }
+  },
+  "required": [
+    "risk_score",
+    "decision"
+  ]
+}
